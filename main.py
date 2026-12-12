@@ -7,6 +7,13 @@ def ambil_user(username):
         return respons.json()
     return None
 
+def ambil_repo(username):
+    url = f"https://api.github.com/users/{username}/repos"
+    respons = requests.get(url, timeout=10)
+    if respons.status_code == 200:
+        return respons.json()
+    return None
+
 def tampilkan_profil(data):
     print("Login       :", data.get("login"))
     print("Name        :", data.get("name"))
